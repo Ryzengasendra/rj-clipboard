@@ -5,6 +5,8 @@ public final class Monitor {
     private let pasteboard: NSPasteboard
     private let onCopy: (Formats, String) -> Void
     private var lastChange: Int
+    /// polls left to wait for the content of `lastChange`
+    private var waiting = 0
     private var timer: Timer?
 
     public init(pasteboard: NSPasteboard, onCopy: @escaping (Formats, String) -> Void) {
@@ -21,9 +23,14 @@ public final class Monitor {
 
     public func poll() {
         let change = pasteboard.changeCount
-        guard change != lastChange else { return }
-        lastChange = change
+        if change != lastChange {
+            lastChange = change
+            waiting = 6  // 3 seconds
+        }
+        guard waiting > 0 else { return }
+        waiting -= 1
         guard let formats = Pasteboard.read(pasteboard) else { return }
+        waiting = 0
         // the best guess there is: macOS does not say who copied
         onCopy(formats, NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "")
     }
@@ -32,5 +39,6 @@ public final class Monitor {
     public func write(_ formats: Formats) {
         Pasteboard.write(formats, to: pasteboard)
         lastChange = pasteboard.changeCount
+        waiting = 0
     }
 }

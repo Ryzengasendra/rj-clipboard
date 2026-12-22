@@ -94,3 +94,20 @@ func secretsAreSkipped(mark: String) {
     monitor.poll()
     #expect(seen == ["satu"])
 }
+
+/// The change count moves when the writer clears the pasteboard; the content
+/// can arrive later than the next poll.
+@Test func contentThatArrivesLateIsStillRecorded() {
+    let pb = NSPasteboard(name: .init("rj-test-late-\(UUID().uuidString)"))
+    defer { pb.releaseGlobally() }
+    var seen: [String] = []
+    let monitor = Monitor(pasteboard: pb) { formats, _ in
+        seen.append(String(decoding: formats["UTF8_STRING"] ?? Data(), as: UTF8.self))
+    }
+    pb.clearContents()
+    monitor.poll()
+    pb.setString("terlambat", forType: .string)
+    monitor.poll()
+    monitor.poll()
+    #expect(seen == ["terlambat"])
+}
