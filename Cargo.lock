@@ -2758,6 +2758,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "rj-core"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "rj-clipboard",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "rsqlite-vfs"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
