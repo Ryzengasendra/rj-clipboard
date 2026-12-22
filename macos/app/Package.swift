@@ -14,6 +14,7 @@ let package = Package(
             dependencies: ["CRJ"],
             linkerSettings: [.unsafeFlags([core]), .linkedLibrary("iconv")]
         ),
+        .executableTarget(name: "RJClipboard", dependencies: ["RJKit"]),
         .testTarget(name: "RJKitTests", dependencies: ["RJKit"]),
     ]
 )
