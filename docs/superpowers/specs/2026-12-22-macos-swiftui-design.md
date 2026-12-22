@@ -1,6 +1,6 @@
 # Rancangan: RJ Clipboard untuk macOS (inti Rust, tampilan SwiftUI)
 
-Tanggal: 2026-12-22 · Status: menunggu persetujuan
+Tanggal: 2026-12-22 · Status: disetujui
 
 ## Tujuan
 
@@ -45,7 +45,7 @@ izin Aksesibilitas cukup diberikan ke satu aplikasi dan tidak perlu daemon atau 
 
 ### Sambungan Rust ↔ Swift
 
-C ABI kecil, data berupa JSON, isi biner lewat penunjuk + panjang. Semua memori yang dibuat Rust
+C ABI kecil, data berupa JSON, isi biner sebagai base64 di dalamnya. Semua memori yang dibuat Rust
 dibebaskan lewat fungsi Rust. Panic ditangkap di batas dan menjadi pesan galat. Di Swift hanya satu
 file (`Core.swift`) yang menyentuh C.
 
