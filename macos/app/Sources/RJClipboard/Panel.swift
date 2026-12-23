@@ -1,6 +1,5 @@
 import AppKit
 import RJKit
-import SwiftUI
 
 /// A floating panel that takes the keyboard without activating the app, so the
 /// previous app stays in front and receives the paste.
@@ -35,8 +34,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
         panel.isMovableByWindowBackground = true
+        panel.contentView = panelContentView(PanelView(controller: controller))
         panel.minSize = NSSize(width: 360, height: 360)
-        panel.contentView = NSHostingView(rootView: PanelView(controller: controller))
         panel.delegate = self
         return panel
     }
