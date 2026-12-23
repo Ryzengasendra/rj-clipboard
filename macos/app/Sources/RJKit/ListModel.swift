@@ -48,7 +48,8 @@ public enum Row: Equatable, Identifiable {
             path = listing.path
         }
         selection = Set(rows.indices.filter { chosen.contains(rows[$0].id) })
-        cursor = rows.firstIndex { $0.id == current } ?? selection.min() ?? 0
+        let firstClip = rows.firstIndex { if case .clip = $0 { true } else { false } }
+        cursor = rows.firstIndex { $0.id == current } ?? selection.min() ?? firstClip ?? 0
         if selection.isEmpty, !rows.isEmpty { selection = [cursor] }
     }
 

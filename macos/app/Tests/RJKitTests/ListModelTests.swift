@@ -93,3 +93,13 @@ private func texts(_ m: ListModel) -> [String] {
     #expect(texts(m) == ["alpha", "gamma", "beta"])
     #expect(m.cursor == 0, "the selection follows the pinned clip")
 }
+
+/// Shortcut then Enter pastes the newest clip, whether or not groups exist.
+@Test func startsOnTheNewestClipNotOnAGroup() throws {
+    let m = try model()
+    let group = try m.core.addGroup("Kerja", parent: nil)
+    m.reload()
+    #expect(m.currentClip?.text == "gamma" && m.selection == [1])
+    m.move(-1)
+    #expect(m.currentRow == .group(try #require(try m.core.allGroups().first { $0.id == group })))
+}
