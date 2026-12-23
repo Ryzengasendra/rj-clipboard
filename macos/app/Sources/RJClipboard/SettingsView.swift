@@ -55,7 +55,7 @@ struct SettingsView: View {
             }
             .padding(12)
         }
-        .frame(width: 520, height: 420)
+        .frame(width: 520, height: 470)
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             trusted = Paster.trusted
             // settings may have changed while the window was closed

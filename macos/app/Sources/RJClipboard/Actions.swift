@@ -31,6 +31,8 @@ final class AppController {
     private(set) var status: Status
     private(set) var groups: [ClipGroup] = []
     private(set) var needsAccess = false
+    /// Bumped each time the panel opens, so the view can focus the search field.
+    private(set) var openings = 0
     private(set) var hotkeyError: String?
 
     @ObservationIgnored var onStatusChange: () -> Void = {}
@@ -133,6 +135,8 @@ final class AppController {
         model.open(nil)
         reload(keep: false)
         panel.show(atPointer: settings.followMouse)
+        // the field can only take the keyboard once the panel is on screen
+        DispatchQueue.main.async { [weak self] in self?.openings += 1 }
     }
 
     func closePanel() { panel.close() }

@@ -31,9 +31,8 @@ struct PanelView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.regularMaterial)
         .ignoresSafeArea()
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
-            searching = true
-        }
+        .onAppear { searching = true }
+        .onChange(of: controller.openings) { searching = true }
         .sheet(item: $controller.sheet, onDismiss: { searching = true }) { kind in
             SheetView(kind: kind, controller: controller)
         }
